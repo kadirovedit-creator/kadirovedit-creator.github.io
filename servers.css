@@ -245,16 +245,26 @@
 
 /* ---------- CATEGORY TABS ---------- */
 .srv-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
-  max-width: 680px;
-  margin: 0 auto 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 2px 2px 6px;
+  margin: 0 auto 18px;
 }
 
-@media (min-width: 560px) {
+.srv-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 720px) {
   .srv-tabs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    padding-bottom: 2px;
   }
 }
 
@@ -263,15 +273,17 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 12px 10px;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
   border-radius: 12px;
   border: 1px solid var(--srv-border);
   background: var(--srv-surface-glass);
   color: var(--srv-muted);
   font-family: 'Pixelify Sans', sans-serif;
-  font-size: 0.96rem;
+  font-size: 0.9rem;
   font-weight: 700;
+  white-space: nowrap;
   cursor: pointer;
   transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
@@ -681,6 +693,54 @@
   background: rgba(168, 85, 247, 0.16);
   border-color: rgba(168, 85, 247, 0.36);
   color: #D8B4FE;
+}
+
+.srv-tag-survival {
+  background: rgba(46, 204, 113, 0.14);
+  border-color: rgba(46, 204, 113, 0.34);
+  color: #8FF0B8;
+}
+
+.srv-tag-boxpvp {
+  background: rgba(255, 138, 76, 0.14);
+  border-color: rgba(255, 138, 76, 0.34);
+  color: #FFBA92;
+}
+
+.srv-tag-bedwars {
+  background: rgba(40, 217, 237, 0.13);
+  border-color: rgba(40, 217, 237, 0.32);
+  color: #9EEFFF;
+}
+
+.srv-tag-skyblock {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #BAE6FD;
+}
+
+.srv-tag-lifesteal {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(244, 63, 94, 0.36);
+  color: #FDA4AF;
+}
+
+.srv-tag-minigames {
+  background: rgba(245, 183, 59, 0.14);
+  border-color: rgba(245, 183, 59, 0.34);
+  color: #FDE08B;
+}
+
+.srv-tag-vanilla {
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.3);
+  color: #E2E8F0;
+}
+
+.srv-tag-other {
+  background: rgba(192, 132, 252, 0.13);
+  border-color: rgba(192, 132, 252, 0.3);
+  color: #E9D5FF;
 }
 
 .srv-tag-ed {

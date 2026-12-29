@@ -7,10 +7,14 @@
   'use strict';
 
   const SERVERS = Array.isArray(window.COFCLIENT_SERVERS) ? window.COFCLIENT_SERVERS : [];
-  const CACHE_KEY = 'cofclient_uz_servers_status_v1';
+  const CATEGORIES = Array.isArray(window.COFCLIENT_CATEGORIES)
+    ? window.COFCLIENT_CATEGORIES
+    : ['PvP', 'SMP', 'Survival', 'Anarchy', 'BoxPvP', 'BedWars', 'SkyBlock', 'Lifesteal', 'MiniGames', 'Vanilla', 'Other'];
+  const CACHE_KEY = 'cofclient_uz_servers_status_v2';
   const CACHE_TTL_MS = 60 * 1000; // 60 seconds
   const AUTO_REFRESH_MS = 90 * 1000; // 90 seconds while tab is visible
   const FETCH_TIMEOUT_MS = 9000;
+  const BATCH_SIZE = 6; // Polite concurrent status checks for large directories
 
   const state = {
     category: 'ALL',
@@ -18,7 +22,7 @@
     editionFilter: new Set(),
     statusFilter: new Set(),
     sort: 'online_first',
-    statuses: {}, // ip -> { state: 'online'|'offline'|'unknown'|'loading', playersOnline, playersMax, version, motd, hostname, bedrockPort, checkedAt }
+    statuses: {}, // ip -> { state: 'online'|'offline'|'unknown'|'loading', playersOnline, playersMax, version, motd, checkedAt }
     lastUpdated: null,
     isRefreshing: false,
     activeModalServer: null,
@@ -28,6 +32,7 @@
   // DOM Elements
   const els = {
     grid: document.getElementById('servers-grid'),
+    tabsContainer: document.getElementById('srv-tabs'),
     empty: document.getElementById('srv-empty'),
     resultsText: document.getElementById('srv-results-text'),
     statTotal: document.getElementById('srv-stat-total'),
@@ -39,7 +44,7 @@
     sort: document.getElementById('srv-sort'),
     clearBtn: document.getElementById('srv-clear-filters'),
     emptyReset: document.getElementById('srv-empty-reset'),
-    tabs: Array.from(document.querySelectorAll('.srv-tab')),
+    tabs: [],
     chips: Array.from(document.querySelectorAll('.srv-chip')),
     toast: document.getElementById('srv-toast'),
     // Details Modal
@@ -243,18 +248,19 @@
     els.refreshBtn?.classList.add('is-spinning');
     if (els.updatedAt) els.updatedAt.textContent = 'Tekshirilmoqda...';
 
-    const results = await Promise.all(
-      SERVERS.map(async (srv) => {
-        const st = await fetchServerStatus(srv);
-        return [srv.ip, st];
-      })
-    );
+    for (let i = 0; i < SERVERS.length; i += BATCH_SIZE) {
+      const batch = SERVERS.slice(i, i + BATCH_SIZE);
+      const results = await Promise.all(
+        batch.map(async (srv) => [srv.ip, await fetchServerStatus(srv)])
+      );
+      results.forEach(([ip, st]) => {
+        state.statuses[ip] = st;
+      });
+      state.lastUpdated = Date.now();
+      updateSummary();
+      render();
+    }
 
-    results.forEach(([ip, st]) => {
-      state.statuses[ip] = st;
-    });
-
-    state.lastUpdated = Date.now();
     state.isRefreshing = false;
     els.refreshBtn?.classList.remove('is-spinning');
     saveCache();
@@ -266,17 +272,44 @@
     }
   }
 
-  function updateCategoryCounts() {
-    const counts = { ALL: SERVERS.length, PvP: 0, SMP: 0, Anarchy: 0 };
+  function buildCategoryTabs() {
+    if (!els.tabsContainer) return;
+    const counts = { ALL: SERVERS.length };
+    CATEGORIES.forEach((cat) => { counts[cat] = 0; });
     SERVERS.forEach((s) => {
-      if (s.categories.includes('PvP')) counts.PvP++;
-      if (s.categories.includes('SMP')) counts.SMP++;
-      if (s.categories.includes('Anarchy')) counts.Anarchy++;
+      (s.categories || []).forEach((cat) => {
+        if (cat in counts) counts[cat]++;
+      });
     });
-    Object.entries(counts).forEach(([k, v]) => {
-      const el = document.getElementById(`count-${k}`);
-      if (el) el.textContent = String(v);
+
+    const items = ['ALL', ...CATEGORIES];
+    els.tabsContainer.innerHTML = items.map((cat) => {
+      const label = cat === 'ALL' ? 'Barchasi' : cat;
+      const active = state.category === cat;
+      return `
+        <button type="button" class="srv-tab ${active ? 'is-active' : ''}" role="tab" aria-selected="${active}" data-cat="${escapeHtml(cat)}">
+          <span>${escapeHtml(label)}</span>
+          <span class="srv-tab-count">${counts[cat] || 0}</span>
+        </button>
+      `;
+    }).join('');
+
+    els.tabs = Array.from(els.tabsContainer.querySelectorAll('.srv-tab'));
+    els.tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        state.category = tab.dataset.cat || 'ALL';
+        els.tabs.forEach((t) => {
+          const isAct = t === tab;
+          t.classList.toggle('is-active', isAct);
+          t.setAttribute('aria-selected', String(isAct));
+        });
+        render();
+      });
     });
+  }
+
+  function updateCategoryCounts() {
+    buildCategoryTabs();
   }
 
   function updateSummary() {
@@ -385,11 +418,11 @@
   }
 
   function renderCategoryTags(server) {
-    const modeTags = server.categories.map((cat) => {
-      const cls = cat === 'PvP' ? 'srv-tag-pvp' : cat === 'SMP' ? 'srv-tag-smp' : 'srv-tag-anarchy';
-      return `<span class="srv-tag ${cls}">${escapeHtml(cat)}</span>`;
+    const modeTags = (server.categories || []).map((cat) => {
+      const slug = String(cat).toLowerCase().replace(/[^a-z0-9]+/g, '');
+      return `<span class="srv-tag srv-tag-${escapeHtml(slug || 'other')}">${escapeHtml(cat)}</span>`;
     });
-    const edTags = server.edition.map((ed) => `<span class="srv-tag srv-tag-ed">${escapeHtml(ed)}</span>`);
+    const edTags = (server.edition || []).map((ed) => `<span class="srv-tag srv-tag-ed">${escapeHtml(ed)}</span>`);
     return [...modeTags, ...edTags].join('');
   }
 

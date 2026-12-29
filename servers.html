@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=11" />
-  <link rel="stylesheet" href="servers.css?v=2" />
+  <link rel="stylesheet" href="servers.css?v=3" />
 </head>
 <body class="servers-page">
   <header class="navbar" id="navbar">
@@ -125,25 +125,8 @@
         </div>
       </section>
 
-      <!-- CATEGORY TABS -->
-      <div class="srv-tabs" role="tablist" aria-label="Server kategoriyalari">
-        <button type="button" class="srv-tab is-active" role="tab" aria-selected="true" data-cat="ALL">
-          <span>Barchasi</span>
-          <span class="srv-tab-count" id="count-ALL">0</span>
-        </button>
-        <button type="button" class="srv-tab" role="tab" aria-selected="false" data-cat="PvP">
-          <span>PvP</span>
-          <span class="srv-tab-count" id="count-PvP">0</span>
-        </button>
-        <button type="button" class="srv-tab" role="tab" aria-selected="false" data-cat="SMP">
-          <span>SMP</span>
-          <span class="srv-tab-count" id="count-SMP">0</span>
-        </button>
-        <button type="button" class="srv-tab" role="tab" aria-selected="false" data-cat="Anarchy">
-          <span>Anarchy</span>
-          <span class="srv-tab-count" id="count-Anarchy">0</span>
-        </button>
-      </div>
+      <!-- CATEGORY TABS (populated dynamically from COFCLIENT_CATEGORIES) -->
+      <div class="srv-tabs" id="srv-tabs" role="tablist" aria-label="Server kategoriyalari"></div>
 
       <!-- SEARCH + FILTERS BAR -->
       <section class="srv-controls" aria-label="Qidiruv va filtrlar">
@@ -305,7 +288,7 @@
   <div class="srv-toast" id="srv-toast" role="status" aria-live="polite"></div>
 
   <script src="drawer.js?v=11" defer></script>
-  <script src="servers-data.js?v=1"></script>
-  <script src="servers.js?v=1"></script>
+  <script src="servers-data.js?v=2"></script>
+  <script src="servers.js?v=2"></script>
 </body>
 </html>
