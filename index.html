@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -353,33 +353,62 @@
       <div id="modal-cabinet-view" class="cab-shell hidden">
         <div class="cab-header">
           <div class="cab-user-head">
-            <canvas id="cab-head-avatar" class="cab-head-avatar" width="44" height="44" aria-label="Skin boshi"></canvas>
-            <div>
-              <h2 class="cab-title" id="cab-username">O'yinchi</h2>
+            <div class="cab-avatar-frame">
+              <canvas id="cab-head-avatar" class="cab-head-avatar" width="44" height="44" aria-label="Skin boshi"></canvas>
+              <span class="cab-online-dot" aria-hidden="true" title="Faol"></span>
+            </div>
+            <div class="cab-user-meta">
+              <div class="cab-title-row">
+                <h2 class="cab-title" id="cab-username">O'yinchi</h2>
+                <span class="cab-status-pill" id="cab-account-badge">Tasdiqlangan</span>
+              </div>
               <span class="cab-subtitle">CofClient Shaxsiy Kabinet</span>
             </div>
           </div>
         </div>
 
         <div class="cab-tabs" role="tablist" aria-label="Kabinet bo'limlari">
-          <button type="button" class="cab-tab active" data-cab-tab="profil" id="cab-tab-profil" role="tab" aria-selected="true">Profil</button>
-          <button type="button" class="cab-tab" data-cab-tab="skin" id="cab-tab-skin" role="tab" aria-selected="false">Skin</button>
-          <button type="button" class="cab-tab" data-cab-tab="plash" id="cab-tab-plash" role="tab" aria-selected="false">Plash</button>
+          <button type="button" class="cab-tab active" data-cab-tab="profil" id="cab-tab-profil" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profil</span>
+          </button>
+          <button type="button" class="cab-tab" data-cab-tab="skin" id="cab-tab-skin" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.2L18.5 21 12 16.8 5.5 21l2-7.8L2 9h7z"/></svg>
+            <span>Skin Studio</span>
+          </button>
+          <button type="button" class="cab-tab" data-cab-tab="plash" id="cab-tab-plash" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16l-2 18-6-3-6 3L4 3z"/></svg>
+            <span>Plash Studio</span>
+          </button>
         </div>
 
         <div class="cab-body">
-          <!-- TAB 1: PROFIL -->
+          <!-- TAB 1: PROFIL (GAMER IDENTITY DASHBOARD) -->
           <div class="cab-panel" id="cab-panel-profil" role="tabpanel" aria-labelledby="cab-tab-profil">
             <div class="profil-layout">
-              <!-- Left: 3D Skin Card -->
-              <section class="profil-3d-card" aria-label="3D Skin ko'rinishi">
+              <!-- Left: Player Identity 3D Card -->
+              <section class="profil-3d-card studio-glass" aria-label="O'yinchi 3D kartasi">
                 <div class="profil-3d-head">
-                  <strong class="profil-card-nick" id="profil-card-nick">O'yinchi</strong>
+                  <div class="profil-id-block">
+                    <div class="profil-nick-inline">
+                      <strong class="profil-card-nick" id="profil-card-nick">O'yinchi</strong>
+                      <span class="profil-online-chip"><i class="cab-online-dot"></i>Online</span>
+                    </div>
+                    <button type="button" class="profil-uid-chip" id="btn-copy-uid" title="O'yinchi ID nusxalash">
+                      ID: <span id="profil-player-id">#00000000</span>
+                    </button>
+                  </div>
                   <span class="profil-brand-badge">CofClient</span>
                 </div>
 
-                <div class="profil-3d-stage">
+                <div class="profil-3d-stage studio-bg-void" id="profil-3d-stage">
                   <canvas id="profil-skin-preview" width="280" height="320" aria-label="3D Skin va Plash ko'rinishi"></canvas>
+                  <div class="stage-bg-dots" role="group" aria-label="Fon tanlash">
+                    <button type="button" class="bg-dot active" data-stage-bg="void" title="To'q kosmos"></button>
+                    <button type="button" class="bg-dot" data-stage-bg="nether" title="Nether binafsha"></button>
+                    <button type="button" class="bg-dot" data-stage-bg="emerald" title="Zumrad to'r"></button>
+                    <button type="button" class="bg-dot" data-stage-bg="dusk" title="Moviy shom"></button>
+                  </div>
                 </div>
 
                 <div class="profil-3d-controls">
@@ -388,15 +417,47 @@
                     <button type="button" class="profil-pose-btn active" data-pose="walk" aria-pressed="true">Yurish</button>
                     <button type="button" class="profil-pose-btn" data-pose="run" aria-pressed="false">Yugurish</button>
                   </div>
-                  <button type="button" class="btn btn-secondary btn-xs profil-reset-view" id="btn-profil-reset-view">Ko'rinishni tiklash</button>
+                  <div class="profil-angle-row" role="group" aria-label="Kamera burchagi">
+                    <button type="button" class="studio-pill-btn" data-profil-angle="front">Old</button>
+                    <button type="button" class="studio-pill-btn" data-profil-angle="side">Yon</button>
+                    <button type="button" class="studio-pill-btn" data-profil-angle="back">Orqa</button>
+                    <button type="button" class="studio-pill-btn" id="btn-profil-reset-view">Tiklash</button>
+                  </div>
                 </div>
               </section>
 
-              <!-- Right: Stats, Nickname, Download & Logout -->
+              <!-- Right: Identity Stats, Loadout, Nickname & Activity -->
               <div class="profil-info-col">
+                <!-- Equipped Loadout Cards -->
+                <div class="loadout-grid">
+                  <button type="button" class="loadout-card studio-glass" id="btn-go-skin-studio">
+                    <div class="loadout-thumb">
+                      <canvas id="loadout-skin-head" width="40" height="40" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="loadout-meta">
+                      <span class="loadout-label">Joriy skin</span>
+                      <strong id="loadout-skin-name">Standart Steve</strong>
+                      <small id="loadout-skin-model">Steve (classic)</small>
+                    </div>
+                  </button>
+
+                  <button type="button" class="loadout-card studio-glass" id="btn-go-cape-studio">
+                    <div class="loadout-thumb loadout-cape-thumb">
+                      <canvas id="loadout-cape-cv" width="30" height="48" aria-hidden="true"></canvas>
+                      <span class="loadout-no-cape" id="loadout-no-cape">—</span>
+                    </div>
+                    <div class="loadout-meta">
+                      <span class="loadout-label">Joriy plash</span>
+                      <strong id="loadout-cape-name">Plashsiz</strong>
+                      <small id="loadout-cape-hint">Tanlash uchun bosing</small>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Real Account Statistics -->
                 <div class="profil-stats-grid">
-                  <div class="profil-stat-card profil-stat-email">
-                    <span class="profil-stat-label">Email</span>
+                  <div class="profil-stat-card studio-glass profil-stat-email">
+                    <span class="profil-stat-label">Email manzil</span>
                     <div class="profil-email-row">
                       <strong class="profil-stat-value" id="cab-email">e***@example.com</strong>
                       <button type="button" class="profil-eye-btn" id="btn-toggle-email" aria-label="Emailni ko'rsatish" aria-pressed="false" title="Ko'rsatish / Yashirish">
@@ -408,18 +469,29 @@
                     </div>
                   </div>
 
-                  <div class="profil-stat-card">
+                  <div class="profil-stat-card studio-glass">
                     <span class="profil-stat-label">Yuklab olishlar</span>
-                    <strong class="profil-stat-value" id="cab-downloads">0</strong>
+                    <strong class="profil-stat-value stat-accent-cyan" id="cab-downloads">0</strong>
                   </div>
 
-                  <div class="profil-stat-card">
-                    <span class="profil-stat-label">Ro'yxatdan o'tgan sana</span>
+                  <div class="profil-stat-card studio-glass">
+                    <span class="profil-stat-label">Ro'yxatdan o'tgan</span>
                     <strong class="profil-stat-value" id="cab-date">—</strong>
+                  </div>
+
+                  <div class="profil-stat-card studio-glass">
+                    <span class="profil-stat-label">Skin kolleksiya</span>
+                    <strong class="profil-stat-value stat-accent-green" id="stat-skin-count">0</strong>
+                  </div>
+
+                  <div class="profil-stat-card studio-glass">
+                    <span class="profil-stat-label">Plash kolleksiya</span>
+                    <strong class="profil-stat-value stat-accent-purple" id="stat-cape-count">24</strong>
                   </div>
                 </div>
 
-                <form id="form-nickname" class="profil-nick-card">
+                <!-- Nickname Customization Card -->
+                <form id="form-nickname" class="profil-nick-card studio-glass">
                   <div class="field">
                     <div class="profil-nick-label-row">
                       <label for="cab-nickname-input">Minecraft o'yinchi nomi</label>
@@ -428,12 +500,22 @@
                     <div class="nick-edit-row">
                       <input type="text" id="cab-nickname-input" required minlength="3" maxlength="16" pattern="[a-zA-Z0-9_]{3,16}" autocomplete="off" spellcheck="false" />
                       <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-nick" title="Nikni nusxalash">Nusxalash</button>
-                      <button type="submit" class="btn btn-secondary btn-sm" id="btn-save-nick">Nikni saqlash</button>
+                      <button type="submit" class="btn btn-primary btn-sm" id="btn-save-nick">Saqlash</button>
                     </div>
                     <small class="profil-nick-hint">3–16 belgi: faqat lotin harflari, raqam va <code>_</code></small>
                   </div>
                 </form>
 
+                <!-- Recent Account Activity (Real local events) -->
+                <section class="profil-activity-card studio-glass" aria-label="Oxirgi faollik">
+                  <div class="studio-card-head">
+                    <span class="picker-label">Oxirgi faollik</span>
+                    <span class="activity-badge">Faol</span>
+                  </div>
+                  <ul class="activity-list" id="profil-activity-list"></ul>
+                </section>
+
+                <!-- Actions -->
                 <div class="cabinet-actions profil-actions">
                   <a href="#" class="btn btn-primary btn-full" id="cab-dl-windows">Windows Launcherni Yuklab Olish</a>
                   <button type="button" class="btn btn-danger btn-full" id="btn-logout">Hisobdan chiqish</button>
@@ -442,62 +524,96 @@
             </div>
           </div>
 
-          <!-- TAB 2 & 3 WORKSPACE -->
+          <!-- TAB 2 & 3 SHARED 3D STUDIO WORKSPACE -->
           <div class="cab-visual-workspace hidden" id="cab-visual-workspace">
-            <div class="cab-3d-stage" id="cab-3d-stage">
-              <div class="skin-preview-wrap">
-                <canvas id="skin-preview" width="240" height="280" aria-label="3D Skin va Plash ko'rinishi"></canvas>
+            <div class="cab-3d-stage studio-glass" id="cab-3d-stage">
+              <div class="studio-stage-topbar">
+                <span class="studio-equipped-chip" id="studio-equipped-chip">Standart Steve</span>
+                <span class="preview-view-label" id="preview-view-label">Old ko'rinish</span>
               </div>
-              <div class="preview-toolbar">
-                <span class="preview-view-label" id="preview-view-label">Old ko'rinish (3D)</span>
-                <button type="button" class="btn btn-secondary btn-xs" id="btn-rotate-view">Aylantirish</button>
+
+              <div class="skin-preview-wrap studio-bg-void" id="studio-preview-wrap">
+                <canvas id="skin-preview" width="260" height="300" aria-label="3D Skin va Plash ko'rinishi"></canvas>
+                <div class="stage-bg-dots" role="group" aria-label="Fon tanlash">
+                  <button type="button" class="bg-dot active" data-stage-bg="void" title="To'q kosmos"></button>
+                  <button type="button" class="bg-dot" data-stage-bg="nether" title="Nether binafsha"></button>
+                  <button type="button" class="bg-dot" data-stage-bg="emerald" title="Zumrad to'r"></button>
+                  <button type="button" class="bg-dot" data-stage-bg="dusk" title="Moviy shom"></button>
+                </div>
+              </div>
+
+              <div class="studio-controls-bar">
+                <div class="studio-pose-row" role="group" aria-label="Animatsiya">
+                  <button type="button" class="studio-pill-btn studio-anim-btn" data-studio-pose="idle">Turish</button>
+                  <button type="button" class="studio-pill-btn studio-anim-btn active" data-studio-pose="walk">Yurish</button>
+                  <button type="button" class="studio-pill-btn studio-anim-btn" data-studio-pose="run">Yugurish</button>
+                </div>
+                <div class="studio-angle-row" role="group" aria-label="Kamera burchagi">
+                  <button type="button" class="studio-pill-btn studio-angle-btn active" data-studio-angle="front">Old</button>
+                  <button type="button" class="studio-pill-btn studio-angle-btn" data-studio-angle="side">Yon</button>
+                  <button type="button" class="studio-pill-btn studio-angle-btn" data-studio-angle="back">Orqa</button>
+                  <button type="button" class="studio-pill-btn" id="btn-rotate-view">Aylantirish</button>
+                  <button type="button" class="studio-pill-btn" id="btn-studio-reset-cam" title="Kamera tiklash">Tiklash</button>
+                </div>
               </div>
             </div>
 
             <div class="cab-visual-controls">
-              <!-- TAB 2: SKIN -->
+              <!-- TAB 2: SKIN STUDIO -->
               <div class="cab-panel hidden" id="cab-panel-skin" role="tabpanel" aria-labelledby="cab-tab-skin">
-                <div class="cab-control-group">
-                  <span class="picker-label">Minecraft niki bo'yicha qidirish</span>
+                <div class="cab-control-group studio-glass">
+                  <span class="picker-label">Minecraft niki bo'yicha qidirish (Mojang API)</span>
                   <div class="mojang-search-row">
                     <input type="text" id="mojang-nick-input" placeholder="Masalan: Notch yoki Dream" maxlength="16" />
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-mojang-search">Qidirish</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-mojang-search">Qidirish</button>
                   </div>
                 </div>
 
-                <div class="cab-control-group">
-                  <span class="picker-label">O'z PNG faylingizni yuklang (64x64 / 64x32, max 100 KB)</span>
-                  <label class="btn btn-secondary btn-sm btn-full skin-upload-label">
-                    PNG skin tanlash
-                    <input type="file" id="skin-file-input" accept="image/png" hidden />
-                  </label>
-                </div>
-
-                <div class="cab-control-group">
-                  <span class="picker-label">Qo'l modeli</span>
-                  <div class="skin-model-row">
-                    <label class="skin-model-opt">
-                      <input type="radio" name="skin-model" value="classic" id="model-steve" checked />
-                      <span>Steve (keng qo'l)</span>
-                    </label>
-                    <label class="skin-model-opt">
-                      <input type="radio" name="skin-model" value="slim" id="model-alex" />
-                      <span>Alex (ingichka)</span>
-                    </label>
+                <div class="cab-control-group studio-glass">
+                  <div class="studio-split-row">
+                    <div class="studio-split-col">
+                      <span class="picker-label">O'z PNG skiningiz</span>
+                      <label class="btn btn-secondary btn-sm btn-full skin-upload-label">
+                        PNG yuklash (64x64)
+                        <input type="file" id="skin-file-input" accept="image/png" hidden />
+                      </label>
+                    </div>
+                    <div class="studio-split-col">
+                      <span class="picker-label">Qo'l modeli</span>
+                      <div class="skin-model-row">
+                        <label class="skin-model-opt">
+                          <input type="radio" name="skin-model" value="classic" id="model-steve" checked />
+                          <span>Steve</span>
+                        </label>
+                        <label class="skin-model-opt">
+                          <input type="radio" name="skin-model" value="slim" id="model-alex" />
+                          <span>Alex</span>
+                        </label>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="cab-control-group">
-                  <span class="picker-label">Mashhur o'yinchilar skinlari (Mojang API)</span>
-                  <input type="text" id="skin-search-input" class="cape-search-input" placeholder="Ro'yxatdan nik bo'yicha qidirish..." />
+                <div class="cab-control-group studio-glass">
+                  <div class="studio-card-head">
+                    <span class="picker-label">Skin kolleksiyasi</span>
+                    <button type="button" class="studio-fav-action" id="btn-fav-current-skin" title="Joriy skinni sevimliga qo'shish">☆ Sevimli</button>
+                  </div>
+                  <div class="cape-cat-filters" id="skin-cat-filters" role="group" aria-label="Skin toifalari">
+                    <button type="button" class="cape-cat-pill active" data-skin-cat="gallery">Galereya</button>
+                    <button type="button" class="cape-cat-pill" data-skin-cat="favorites" id="skin-cat-fav-btn">Sevimlilar</button>
+                    <button type="button" class="cape-cat-pill" data-skin-cat="recent" id="skin-cat-recent-btn">Oxirgilari</button>
+                    <button type="button" class="cape-cat-pill" data-skin-cat="saved" id="skin-cat-saved-btn">Saqlangan</button>
+                  </div>
+                  <input type="text" id="skin-search-input" class="cape-search-input" placeholder="Skin nomi yoki nik bo'yicha qidirish..." />
                   <div class="skin-gallery" id="skin-gallery"></div>
                   <button type="button" class="btn btn-secondary btn-sm btn-full gallery-more-btn hidden" id="btn-skins-more">Yana ko'rsatish</button>
                 </div>
               </div>
 
-              <!-- TAB 3: PLASH -->
+              <!-- TAB 3: PLASH STUDIO -->
               <div class="cab-panel hidden" id="cab-panel-plash" role="tabpanel" aria-labelledby="cab-tab-plash">
-                <div class="cab-control-group">
+                <div class="cab-control-group studio-glass">
                   <span class="picker-label">O'z PNG plashingiz (64x32, max 100 KB)</span>
                   <div class="cape-top-actions">
                     <label class="btn btn-secondary btn-sm skin-upload-label">
@@ -508,20 +624,25 @@
                   </div>
                 </div>
 
-                <div class="cab-control-group">
+                <div class="cab-control-group studio-glass">
                   <span class="picker-label">Nik bo'yicha plash qidirish</span>
                   <div class="mojang-search-row">
                     <input type="text" id="mojang-cape-nick-input" placeholder="Masalan: Dinnerbone, Dream" maxlength="16" />
-                    <button type="button" class="btn btn-secondary btn-sm" id="btn-mojang-cape-search">Qidirish</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-mojang-cape-search">Qidirish</button>
                   </div>
                 </div>
 
-                <div class="cab-control-group">
-                  <span class="picker-label" id="cape-gallery-label">Tayyor plashlar galereyasi</span>
+                <div class="cab-control-group studio-glass">
+                  <div class="studio-card-head">
+                    <span class="picker-label" id="cape-gallery-label">Plashlar galereyasi</span>
+                    <button type="button" class="studio-fav-action" id="btn-fav-current-cape" title="Joriy plashni sevimliga qo'shish">☆ Sevimli</button>
+                  </div>
                   <div class="cape-cat-filters" id="cape-cat-filters" role="group" aria-label="Plash toifalari">
                     <button type="button" class="cape-cat-pill active" data-cape-cat="cofclient">CofClient (24)</button>
                     <button type="button" class="cape-cat-pill" data-cape-cat="top" id="cape-cat-top-btn">Top plashlar</button>
                     <button type="button" class="cape-cat-pill" data-cape-cat="rasmiy" id="cape-cat-rasmiy-btn">Rasmiy</button>
+                    <button type="button" class="cape-cat-pill" data-cape-cat="favorites" id="cape-cat-fav-btn">Sevimlilar</button>
+                    <button type="button" class="cape-cat-pill" data-cape-cat="recent" id="cape-cat-recent-btn">Oxirgilari</button>
                   </div>
                   <input type="text" id="cape-search-input" class="cape-search-input" placeholder="Plash nomi bo'yicha qidirish..." />
                   <div class="cape-gallery" id="cape-gallery"></div>
@@ -544,10 +665,22 @@
     </div>
   </div>
 
+  <!-- Confirmation Modal for deleting saved skins/capes -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card confirm-card">
+      <h3 id="confirm-modal-title" class="confirm-title">O'chirishni tasdiqlang</h3>
+      <p id="confirm-modal-text" class="confirm-text">Bu elementni kolleksiyadan o'chirmoqchimisiz?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirm-cancel-btn">Bekor qilish</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirm-ok-btn">O'chirish</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast" role="status"></div>
 
-  <script src="drawer.js?v=10" defer></script>
-  <script src="motion.js?v=10" defer></script>
-  <script type="module" src="js/client.js?v=10"></script>
+  <script src="drawer.js?v=11" defer></script>
+  <script src="motion.js?v=11" defer></script>
+  <script type="module" src="js/client.js?v=11"></script>
 </body>
 </html>
