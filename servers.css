@@ -42,10 +42,20 @@
   display: none !important;
 }
 
+/* ---------- NAVBAR SINGLE-LINE POLISH ---------- */
+.servers-page .nav-links {
+  gap: 16px;
+}
+
+.servers-page .nav-links a {
+  white-space: nowrap;
+  font-size: 0.88rem;
+}
+
 /* ---------- HERO ---------- */
 .srv-hero {
   text-align: center;
-  max-width: 820px;
+  max-width: 920px;
   margin: 0 auto 28px;
 }
 
@@ -78,12 +88,25 @@
 }
 
 .srv-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   font-family: 'Pixelify Sans', sans-serif;
   font-size: clamp(2rem, 6.2vw, 3.35rem);
   font-weight: 700;
   margin: 14px 0 10px;
   line-height: 1.08;
   letter-spacing: 0.02em;
+}
+
+.srv-title-flag {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  line-height: 1;
+}
+
+.srv-title-text {
   background: linear-gradient(120deg, #FFFFFF 0%, var(--srv-cyan) 55%, var(--srv-purple) 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -111,11 +134,11 @@
   -webkit-backdrop-filter: blur(10px);
 }
 
-@media (min-width: 720px) {
+@media (min-width: 820px) {
   .srv-summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.35fr);
-    padding: 14px 18px;
-    align-items: center;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(280px, 1.55fr);
+    padding: 14px 16px;
+    align-items: stretch;
   }
 }
 
@@ -123,8 +146,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 8px 10px;
+  justify-content: center;
+  gap: 3px;
+  padding: 10px 12px;
   border-radius: 12px;
   background: rgba(9, 7, 17, 0.45);
   border: 1px solid rgba(255, 255, 255, 0.05);
@@ -132,11 +156,12 @@
 }
 
 .srv-stat-label {
-  font-size: 0.72rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 700;
   color: var(--srv-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .srv-stat-val {
@@ -152,12 +177,14 @@
 
 .srv-stat-sync {
   flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   grid-column: span 2;
+  padding: 10px 14px;
 }
 
-@media (min-width: 720px) {
+@media (min-width: 820px) {
   .srv-stat-sync {
     grid-column: span 1;
   }
@@ -168,6 +195,7 @@
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
+  gap: 2px;
   min-width: 0;
 }
 
