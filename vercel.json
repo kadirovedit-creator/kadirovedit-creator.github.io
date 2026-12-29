@@ -3,6 +3,8 @@
   "rewrites": [
     { "source": "/api/telegram", "destination": "/api/telegram" },
     { "source": "/api/:path*", "destination": "https://cofclimet-232551883918.asia-east1.run.app/api/:path*" },
+    { "source": "/__/auth/:path*", "destination": "https://aqueous-craft-93zd3.firebaseapp.com/__/auth/:path*" },
+    { "source": "/__/firebase/:path*", "destination": "https://aqueous-craft-93zd3.firebaseapp.com/__/firebase/:path*" },
     { "source": "/mods", "destination": "/mods.html" },
     { "source": "/servers", "destination": "/servers.html" },
     { "source": "/launcher-auth", "destination": "/launcher-auth.html" }
