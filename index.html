@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CofClient — Minecraft Launcher</title>
+  <meta name="description" content="CofClient — yuqori FPS, o'rnatilgan modlar va qulay versiya boshqaruviga ega Minecraft launcheri." />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="CofClient Bosh sahifa">
+        <img src="assets/logo-icon.png" alt="CofClient Logo" class="brand-logo" />
+        <span class="brand-text">COFCLIENT</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Asosiy navigatsiya">
+        <a href="#hero" data-nav="hero">Bosh sahifa</a>
+        <a href="/mods" data-nav="mods">Modlar</a>
+        <a href="#features" data-nav="features">Imkoniyatlar</a>
+        <a href="#versions" data-nav="versions">Versiyalar</a>
+        <a href="#download" data-nav="download">O'rnatish</a>
+        <a href="#rules" data-nav="rules">Savol-javob</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="auth-loading" id="nav-auth-loading">Yuklanmoqda...</span>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="btn-open-login">Kirish</button>
+        <button type="button" class="sr-only-btn" id="btn-open-register" tabindex="-1" aria-hidden="true">Ro'yxatdan o'tish</button>
+        <button type="button" class="btn btn-account hidden" id="btn-open-cabinet">
+          <canvas class="nav-head-avatar" id="nav-head-avatar" width="24" height="24" aria-hidden="true"></canvas>
+          <span class="account-avatar hidden" id="nav-avatar">U</span>
+          <span id="nav-username">Kabinet</span>
+        </button>
+        <button type="button" class="mobile-toggle" id="btn-mobile-menu" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="side-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="scroll-sentinel" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:40px;pointer-events:none;"></div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Yon menyu" aria-hidden="true">
+    <div class="drawer-head">
+      <button type="button" class="drawer-profile" id="drawer-profile-btn">
+        <div class="drawer-avatar-wrap" id="drawer-avatar-wrap">C</div>
+        <div class="drawer-user-info">
+          <span class="drawer-nick" id="drawer-nick">CofClient</span>
+          <span class="drawer-sub" id="drawer-sub">Hisobga kirish</span>
+        </div>
+      </button>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Menyuni yopish">&times;</button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Bo'limlar">
+      <a href="#hero" class="drawer-link" data-nav="hero">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Bosh sahifa</span>
+      </a>
+      <a href="/mods" class="drawer-link" data-nav="mods">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+        <span>Modlar</span>
+      </a>
+      <a href="#features" class="drawer-link" data-nav="features">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>Imkoniyatlar</span>
+      </a>
+      <a href="#versions" class="drawer-link" data-nav="versions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        <span>Versiyalar</span>
+      </a>
+      <a href="#download" class="drawer-link" data-nav="download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>O‘rnatish</span>
+      </a>
+      <a href="#rules" class="drawer-link" data-nav="rules">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Savol-javob</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+      <div class="container hero-content">
+        <div class="hero-stack">
+          <span class="hero-badge">Minecraft Java <span id="stat-mc">1.8 — 1.21.4</span></span>
+
+          <!-- 1. Large 3D Block Outlined Title -->
+          <h1 class="hero-title">CofClient</h1>
+
+          <!-- 2. Short Subtitle -->
+          <p class="hero-subtitle">
+            Yuqori FPS, tayyor PvP modlar va qulay versiya boshqaruvi — barchasi bitta yengil launcherdan.
+          </p>
+
+          <!-- 3. Download Button -->
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-primary btn-xl btn-block" id="hero-download-cta">Yuklab olish</a>
+          </div>
+
+          <!-- 4. Portal Image -->
+          <div class="portal-stage" aria-hidden="true">
+            <img src="assets/cofclient-portal-jonli.webp?v=2" alt="CofClient Portal" class="portal-img" />
+          </div>
+        </div>
+
+        <!-- 6. SINGLE-ROW STATS -->
+        <div class="stats-bar" aria-label="Statistika">
+          <div class="stat-item">
+            <span class="stat-label">Reliz</span>
+            <strong class="stat-value">v<span id="stat-version">2.4.0</span></strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">O'yinchilar</span>
+            <strong class="stat-value" id="stat-users">380+</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Yuklangan</span>
+            <strong class="stat-value" id="stat-downloads">1,420</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURES (4 compact cards) -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Imkoniyatlar</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-num">01</span>
+            <h3>FPS Boost</h3>
+            <p>Kuchsiz kompyuterlarda ham +300% gacha barqaror kadr tezligi.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">02</span>
+            <h3>Ko'p versiya</h3>
+            <p>1.8.9 dan 1.21.4 gacha Vanilla, Fabric va Forge bir bosishda.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">03</span>
+            <h3>Tayyor HUD</h3>
+            <p>Keystrokes, CPS, ArmorStatus va Zoom qo'shimcha faylsiz tayyor.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-num">04</span>
+            <h3>Skin &amp; Plash</h3>
+            <p>Launcher ichidan skin va plashlarni tez almashtiring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VERSIONS TABLE -->
+    <section class="section section-alt" id="versions">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Versiyalar jadvali</h2>
+          <div class="tabs" role="tablist" aria-label="Launcher versiyalari">
+            <button type="button" class="tab-btn active" data-tab="release" role="tab" aria-selected="true">Barqaror</button>
+            <button type="button" class="tab-btn" data-tab="fps" role="tab" aria-selected="false">FPS / PvP</button>
+            <button type="button" class="tab-btn" data-tab="beta" role="tab" aria-selected="false">Beta</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Reliz</th>
+                <th>Minecraft</th>
+                <th id="lb-metric-header">Holati</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOWNLOAD & INSTALL STEPS -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Yuklab olish va O'rnatish</h2>
+        </div>
+
+        <!-- Auth-gated download box -->
+        <div class="download-gate" id="download-gate">
+          <div class="gate-locked" id="gate-locked">
+            <div class="gate-text">
+              <h3>Yuklab olish uchun hisobingizga kiring</h3>
+              <p>Google orqali kiring va Windows uchun launcherni yuklab oling.</p>
+            </div>
+            <div class="gate-actions">
+              <button type="button" class="btn btn-primary" id="gate-btn-register">Google bilan kirish</button>
+              <button type="button" class="btn btn-secondary" id="gate-btn-login">Kabinet</button>
+            </div>
+          </div>
+
+          <div class="gate-unlocked hidden" id="gate-unlocked">
+            <div class="gate-user-info">
+              <span class="unlocked-badge">Hisob faol</span>
+              <h3>Salom, <span id="gate-username">O'yinchi</span>!</h3>
+              <p>Yuklab olishlar soni: <strong id="gate-user-downloads">0</strong> marta</p>
+            </div>
+            <div class="download-buttons">
+              <a href="#" class="btn btn-primary btn-lg" id="dl-windows">Windows uchun yuklab olish (.bat / Setup)</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="guide-header">
+              <span class="guide-badge">Windows</span>
+              <h3>Windows 10 / 11 (64-bit)</h3>
+            </div>
+            <ol class="guide-steps">
+              <li>Yuqoridan hisobingizga kiring va <strong>Windows</strong> faylini yuklang.</li>
+              <li>Yuklangan faylni ishga tushiring va o'rnatishni yakunlang.</li>
+              <li>Kerakli versiyani tanlab <strong>Play</strong> tugmasini bosing.</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RULES AS ACCORDION FAQ -->
+    <section class="section section-alt" id="rules">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Qoidalar va Savol-javob</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true" aria-controls="faq-panel-1">
+              <span>CofClient ichida chitlar bormi?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-hidden="false">
+              <div class="faq-panel-inner">
+                <p>Yo'q. X-Ray, KillAura, Fly yoki Baritone kabi taqiqlangan modlar yo'q — barcha serverlarda halol o'ynash mumkin.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>Dastur viruslardan xavfsizmi?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Ha, har bir reliz tekshirilgan toza build bo'lib, shaxsiy fayllaringizga kirmaydi.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>Kuchsiz kompyuterda ishlaydimi?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Ha, 4 GB RAM bilan ham barqaror ishlashi uchun render va xotira optimizatsiyasi qo'shilgan.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>Nima uchun yuklab olishda Google login kerak?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>O'yinchi nikingizni saqlash, yuklab olishlaringizni hisoblash va faqat rasmiy foydalanuvchilarga ruxsat berish uchun.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>Qayerdan yangilanish va yordam olish mumkin?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region" aria-hidden="true">
+              <div class="faq-panel-inner">
+                <p>Rasmiy GitHub sahifamiz (<a href="https://github.com/kadirovedit-creator/cofclimet" target="_blank" rel="noopener noreferrer" class="inline-link">kadirovedit-creator/cofclimet</a>) va Telegram: <strong>@cofclimet_uz</strong>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="community">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>COFCLIENT</strong>
+        <span>© 2026 Minecraft Launcher</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/kadirovedit-creator/cofclimet" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#versions">Versiyalar</a>
+        <a href="#download">Yuklab olish</a>
+        <a href="#rules">Savol-javob</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH / CABINET MODAL -->
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="btn-close-modal" aria-label="Yopish">&times;</button>
+
+      <!-- Auth View -->
+      <div id="modal-auth-view">
+        <span class="unlocked-badge">Shaxsiy kabinet</span>
+        <h2 id="modal-title" class="modal-heading">Kabinetga kirish</h2>
+        <p id="modal-sub" class="modal-sub">CofClient launcherini yuklab olish uchun Google hisobingiz bilan kiring.</p>
+
+        <div class="form-alert hidden" id="auth-alert" role="alert"></div>
+
+        <div class="auth-form">
+          <button type="button" class="btn btn-primary btn-full btn-lg" id="btn-google-signin">
+            Sign in with Google
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-full hidden" id="popup-fallback">
+            Brauzerda ochib kirish
+          </a>
+        </div>
+      </div>
+
+      <!-- Logged-in Cabinet View -->
+      <div id="modal-cabinet-view" class="cab-shell hidden">
+        <div class="cab-header">
+          <div class="cab-user-head">
+            <canvas id="cab-head-avatar" class="cab-head-avatar" width="44" height="44" aria-label="Skin boshi"></canvas>
+            <div>
+              <h2 class="cab-title" id="cab-username">O'yinchi</h2>
+              <span class="cab-subtitle">CofClient Shaxsiy Kabinet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cab-tabs" role="tablist" aria-label="Kabinet bo'limlari">
+          <button type="button" class="cab-tab active" data-cab-tab="profil" id="cab-tab-profil" role="tab" aria-selected="true">Profil</button>
+          <button type="button" class="cab-tab" data-cab-tab="skin" id="cab-tab-skin" role="tab" aria-selected="false">Skin</button>
+          <button type="button" class="cab-tab" data-cab-tab="plash" id="cab-tab-plash" role="tab" aria-selected="false">Plash</button>
+        </div>
+
+        <div class="cab-body">
+          <!-- TAB 1: PROFIL -->
+          <div class="cab-panel" id="cab-panel-profil" role="tabpanel" aria-labelledby="cab-tab-profil">
+            <div class="profil-layout">
+              <!-- Left: 3D Skin Card -->
+              <section class="profil-3d-card" aria-label="3D Skin ko'rinishi">
+                <div class="profil-3d-head">
+                  <strong class="profil-card-nick" id="profil-card-nick">O'yinchi</strong>
+                  <span class="profil-brand-badge">CofClient</span>
+                </div>
+
+                <div class="profil-3d-stage">
+                  <canvas id="profil-skin-preview" width="280" height="320" aria-label="3D Skin va Plash ko'rinishi"></canvas>
+                </div>
+
+                <div class="profil-3d-controls">
+                  <div class="profil-pose-group" role="group" aria-label="Skin harakati">
+                    <button type="button" class="profil-pose-btn" data-pose="idle" aria-pressed="false">Turish</button>
+                    <button type="button" class="profil-pose-btn active" data-pose="walk" aria-pressed="true">Yurish</button>
+                    <button type="button" class="profil-pose-btn" data-pose="run" aria-pressed="false">Yugurish</button>
+                  </div>
+                  <button type="button" class="btn btn-secondary btn-xs profil-reset-view" id="btn-profil-reset-view">Ko'rinishni tiklash</button>
+                </div>
+              </section>
+
+              <!-- Right: Stats, Nickname, Download & Logout -->
+              <div class="profil-info-col">
+                <div class="profil-stats-grid">
+                  <div class="profil-stat-card profil-stat-email">
+                    <span class="profil-stat-label">Email</span>
+                    <div class="profil-email-row">
+                      <strong class="profil-stat-value" id="cab-email">e***@example.com</strong>
+                      <button type="button" class="profil-eye-btn" id="btn-toggle-email" aria-label="Emailni ko'rsatish" aria-pressed="false" title="Ko'rsatish / Yashirish">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
+                          <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="profil-stat-card">
+                    <span class="profil-stat-label">Yuklab olishlar</span>
+                    <strong class="profil-stat-value" id="cab-downloads">0</strong>
+                  </div>
+
+                  <div class="profil-stat-card">
+                    <span class="profil-stat-label">Ro'yxatdan o'tgan sana</span>
+                    <strong class="profil-stat-value" id="cab-date">—</strong>
+                  </div>
+                </div>
+
+                <form id="form-nickname" class="profil-nick-card">
+                  <div class="field">
+                    <div class="profil-nick-label-row">
+                      <label for="cab-nickname-input">Minecraft o'yinchi nomi</label>
+                      <span class="nick-saved-msg hidden" id="nick-saved-msg" role="status" aria-live="polite">Saqlandi</span>
+                    </div>
+                    <div class="nick-edit-row">
+                      <input type="text" id="cab-nickname-input" required minlength="3" maxlength="16" pattern="[a-zA-Z0-9_]{3,16}" autocomplete="off" spellcheck="false" />
+                      <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-nick" title="Nikni nusxalash">Nusxalash</button>
+                      <button type="submit" class="btn btn-secondary btn-sm" id="btn-save-nick">Nikni saqlash</button>
+                    </div>
+                    <small class="profil-nick-hint">3–16 belgi: faqat lotin harflari, raqam va <code>_</code></small>
+                  </div>
+                </form>
+
+                <div class="cabinet-actions profil-actions">
+                  <a href="#" class="btn btn-primary btn-full" id="cab-dl-windows">Windows Launcherni Yuklab Olish</a>
+                  <button type="button" class="btn btn-danger btn-full" id="btn-logout">Hisobdan chiqish</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2 & 3 WORKSPACE -->
+          <div class="cab-visual-workspace hidden" id="cab-visual-workspace">
+            <div class="cab-3d-stage" id="cab-3d-stage">
+              <div class="skin-preview-wrap">
+                <canvas id="skin-preview" width="240" height="280" aria-label="3D Skin va Plash ko'rinishi"></canvas>
+              </div>
+              <div class="preview-toolbar">
+                <span class="preview-view-label" id="preview-view-label">Old ko'rinish (3D)</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-rotate-view">Aylantirish</button>
+              </div>
+            </div>
+
+            <div class="cab-visual-controls">
+              <!-- TAB 2: SKIN -->
+              <div class="cab-panel hidden" id="cab-panel-skin" role="tabpanel" aria-labelledby="cab-tab-skin">
+                <div class="cab-control-group">
+                  <span class="picker-label">Minecraft niki bo'yicha qidirish</span>
+                  <div class="mojang-search-row">
+                    <input type="text" id="mojang-nick-input" placeholder="Masalan: Notch yoki Dream" maxlength="16" />
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-mojang-search">Qidirish</button>
+                  </div>
+                </div>
+
+                <div class="cab-control-group">
+                  <span class="picker-label">O'z PNG faylingizni yuklang (64x64 / 64x32, max 100 KB)</span>
+                  <label class="btn btn-secondary btn-sm btn-full skin-upload-label">
+                    PNG skin tanlash
+                    <input type="file" id="skin-file-input" accept="image/png" hidden />
+                  </label>
+                </div>
+
+                <div class="cab-control-group">
+                  <span class="picker-label">Qo'l modeli</span>
+                  <div class="skin-model-row">
+                    <label class="skin-model-opt">
+                      <input type="radio" name="skin-model" value="classic" id="model-steve" checked />
+                      <span>Steve (keng qo'l)</span>
+                    </label>
+                    <label class="skin-model-opt">
+                      <input type="radio" name="skin-model" value="slim" id="model-alex" />
+                      <span>Alex (ingichka)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="cab-control-group">
+                  <span class="picker-label">Mashhur o'yinchilar skinlari (Mojang API)</span>
+                  <input type="text" id="skin-search-input" class="cape-search-input" placeholder="Ro'yxatdan nik bo'yicha qidirish..." />
+                  <div class="skin-gallery" id="skin-gallery"></div>
+                  <button type="button" class="btn btn-secondary btn-sm btn-full gallery-more-btn hidden" id="btn-skins-more">Yana ko'rsatish</button>
+                </div>
+              </div>
+
+              <!-- TAB 3: PLASH -->
+              <div class="cab-panel hidden" id="cab-panel-plash" role="tabpanel" aria-labelledby="cab-tab-plash">
+                <div class="cab-control-group">
+                  <span class="picker-label">O'z PNG plashingiz (64x32, max 100 KB)</span>
+                  <div class="cape-top-actions">
+                    <label class="btn btn-secondary btn-sm skin-upload-label">
+                      PNG plash yuklash
+                      <input type="file" id="cape-file-input" accept="image/png" hidden />
+                    </label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cape-none">Plashsiz</button>
+                  </div>
+                </div>
+
+                <div class="cab-control-group">
+                  <span class="picker-label">Nik bo'yicha plash qidirish</span>
+                  <div class="mojang-search-row">
+                    <input type="text" id="mojang-cape-nick-input" placeholder="Masalan: Dinnerbone, Dream" maxlength="16" />
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-mojang-cape-search">Qidirish</button>
+                  </div>
+                </div>
+
+                <div class="cab-control-group">
+                  <span class="picker-label" id="cape-gallery-label">Tayyor plashlar galereyasi</span>
+                  <div class="cape-cat-filters" id="cape-cat-filters" role="group" aria-label="Plash toifalari">
+                    <button type="button" class="cape-cat-pill active" data-cape-cat="cofclient">CofClient (24)</button>
+                    <button type="button" class="cape-cat-pill" data-cape-cat="top" id="cape-cat-top-btn">Top plashlar</button>
+                    <button type="button" class="cape-cat-pill" data-cape-cat="rasmiy" id="cape-cat-rasmiy-btn">Rasmiy</button>
+                  </div>
+                  <input type="text" id="cape-search-input" class="cape-search-input" placeholder="Plash nomi bo'yicha qidirish..." />
+                  <div class="cape-gallery" id="cape-gallery"></div>
+                  <button type="button" class="btn btn-secondary btn-sm btn-full gallery-more-btn hidden" id="btn-capes-more">Yana ko'rsatish</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Bar (shown only on Skin / Plash tabs) -->
+        <div class="cab-footer hidden" id="cab-footer">
+          <div class="cab-status-msg hidden" id="cab-status-msg" role="status" aria-live="polite"></div>
+          <div class="skin-btn-row">
+            <button type="button" class="btn btn-primary" id="btn-save-skin">Saqlash</button>
+            <button type="button" class="btn btn-secondary" id="btn-reset-skin">Standartga qaytarish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="drawer.js?v=10" defer></script>
+  <script src="motion.js?v=10" defer></script>
+  <script type="module" src="js/client.js?v=10"></script>
+</body>
+</html>

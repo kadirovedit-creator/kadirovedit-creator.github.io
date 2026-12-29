@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CofClient — Launcher uchun Google kirish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #281752 0%, #130d24 58%);
+      color: #f5f2ff;
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(31, 23, 57, 0.94);
+      border: 1px solid rgba(162, 75, 240, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand span {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 26px;
+      color: #35e0f2;
+      letter-spacing: 1px;
+    }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    .status { font-size: 14px; color: #b5add4; line-height: 1.5; margin-bottom: 18px; }
+    .status.ok { color: #6af0ff; font-weight: 700; }
+    .error {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(255, 77, 109, 0.16);
+      border: 1px solid rgba(255, 77, 109, 0.45);
+      color: #ffb8c6;
+    }
+    .user-box {
+      background: #140e27;
+      border: 1px solid rgba(53, 224, 242, 0.28);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .user-box p { font-size: 12px; color: #a79ec7; margin-bottom: 4px; }
+    .user-box strong { display: block; font-size: 14px; margin-bottom: 12px; word-break: break-all; }
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 80ms ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary {
+      background: #35e0f2;
+      color: #09131c;
+      box-shadow: 0 4px 0 #1597a8;
+    }
+    .btn-google {
+      background: #fff;
+      color: #1c1b22;
+      box-shadow: 0 4px 0 #c7c7d1;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="/" class="brand" style="text-decoration:none;">
+      <img src="/assets/logo-icon.png" alt="CofClient" />
+      <span>COFCLIENT</span>
+    </a>
+    <h1>Windows Launcher’ga kirish</h1>
+    <p id="status" class="status">Google hisobingiz bilan kiring — sessiya avtomatik launcherga yuboriladi.</p>
+    <div id="error" class="error hidden" role="alert"></div>
+
+    <div id="user-box" class="user-box hidden">
+      <p>Saytda allaqachon kirilgan akkaunt:</p>
+      <strong id="user-email"></strong>
+      <button id="btn-continue" class="btn btn-primary" type="button">Shu akkaunt bilan launcherga kirish</button>
+    </div>
+
+    <button id="btn-google" class="btn btn-google" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="#EA4335" d="M12 5.04c1.94 0 3.68.67 5.05 1.98l3.77-3.77C18.54 1.19 15.53 0 12 0 7.31 0 3.26 2.69 1.29 6.61l4.4 3.41C6.73 6.95 9.15 5.04 12 5.04z"/>
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.71 2.88c2.17-2 3.71-4.95 3.71-8.7z"/>
+        <path fill="#FBBC05" d="M5.69 13.98A7.14 7.14 0 0 1 5.32 12c0-.69.12-1.36.32-1.98l-4.4-3.41A11.96 11.96 0 0 0 0 12c0 1.93.46 3.76 1.29 5.39l4.4-3.41z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.71-2.88c-1.07.72-2.45 1.15-4.22 1.15-2.85 0-5.27-1.91-6.13-4.51l-4.4 3.41C3.26 21.31 7.31 24 12 24z"/>
+      </svg>
+      Google orqali kirish
+    </button>
+
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+      <a href="/" class="btn" style="background:rgba(162,75,240,0.22);color:#e9d5ff;border:1px solid rgba(162,75,240,0.45);text-decoration:none;">← Bosh sahifaga o‘tish</a>
+    </div>
+  </div>
+  <script type="module" src="/js/launcher-auth.js"></script>
+</body>
+</html>
