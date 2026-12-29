@@ -141,8 +141,9 @@ code {
 
 .nav-links a {
   position: relative;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-muted);
   transition: color 180ms ease;
 }
