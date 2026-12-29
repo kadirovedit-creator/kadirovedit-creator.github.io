@@ -102,6 +102,7 @@ function mainKeyboard() {
   return {
     inline_keyboard: [
       [{ text: '🚀 COFCLIENT Web App ochish', web_app: { url: WEBAPP_URL } }],
+      [{ text: '🌐 Saytni Safari / Chrome da ochish', url: WEBAPP_URL }],
       [{ text: "🇺🇿 O'zbek Serverlari", web_app: { url: SERVERS_URL } }],
       [{ text: '⬇️ Yuklab olish (.exe)', callback_data: 'download' }],
       [{ text: '💬 Yordam (@cofeature)', url: SUPPORT_URL }]
@@ -216,8 +217,9 @@ module.exports = async function handler(req, res) {
         text:
           `Salom, <b>${firstName}</b>! 🎮\n\n` +
           `<b>COFCLIENT</b> rasmiy botiga xush kelibsiz.\n` +
-          `• Web App orqali profilingiz, skin, plash va <b>🇺🇿 O'zbek Serverlari</b> ga kiring.\n` +
-          `• <b>Yuklab olish</b> tugmasini bosib eng so'nggi versiya va yangilanish ma'lumotini oling.`,
+          `• Web App orqali skin, plash va <b>🇺🇿 O'zbek Serverlari</b> ga kiring.\n` +
+          `• <b>Google orqali kirish</b> uchun <b>Saytni Safari / Chrome da ochish</b> tugmasini bosing (Telegram ichki oynasida Google xavfsizlik sababli kirishni bloklaydi).\n` +
+          `• <b>Yuklab olish</b> tugmasidan eng so'nggi <code>.exe</code> va yangilanish ma'lumotini oling.`,
         parse_mode: 'HTML',
         reply_markup: mainKeyboard()
       });
