@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/mods", "destination": "/mods.html" },
+    { "source": "/launcher-auth", "destination": "/launcher-auth.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(drawer|motion)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/js/(client|launcher-auth)\\.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    }
+  ]
+}
