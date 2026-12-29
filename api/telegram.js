@@ -142,6 +142,34 @@ module.exports = async function handler(req, res) {
   const token = process.env.TELEGRAM_BOT_TOKEN || '';
 
   if (req.method === 'GET') {
+    const wantSetup = (req.query && (req.query.setup === '1' || req.query.setup === 'true'))
+      || String(req.url || '').includes('setup=1');
+
+    if (wantSetup) {
+      if (!token) {
+        return res.status(500).json({ ok: false, error: 'TELEGRAM_BOT_TOKEN is not configured' });
+      }
+      const webhookUrl = 'https://cofclient.vercel.app/api/telegram';
+      const [me, wh, cmds] = await Promise.all([
+        tgCall(token, 'getMe', {}),
+        tgCall(token, 'setWebhook', { url: webhookUrl, drop_pending_updates: true }),
+        tgCall(token, 'setMyCommands', {
+          commands: [
+            { command: 'start', description: 'Bosh menyu va Web App' },
+            { command: 'download', description: "Eng so'nggi versiya va yuklab olish" },
+            { command: 'servers', description: "O'zbek Minecraft serverlari" },
+            { command: 'help', description: 'Yordam (@cofeature)' }
+          ]
+        })
+      ]);
+      return res.status(200).json({
+        ok: Boolean(me.ok && wh.ok),
+        bot: me.result?.username || null,
+        webhook: wh,
+        commands: cmds
+      });
+    }
+
     return res.status(200).json({
       ok: true,
       service: 'cofclient-telegram-bot',
