@@ -11,7 +11,7 @@ const WEBAPP_URL = 'https://cofclient.vercel.app';
 const SERVERS_URL = 'https://cofclient.vercel.app/servers';
 const SUPPORT_URL = 'https://t.me/cofeature';
 const GH_REPO = 'kadirovedit-creator/cofclinet';
-const FALLBACK_EXE_URL = `https://github.com/${GH_REPO}/releases/download/latest/COFCLIENT-Setup.exe`;
+const FALLBACK_EXE_URL = 'https://cofclient.vercel.app/downloads/COFCLIENT-Setup.exe';
 const RELEASE_PAGE_URL = `https://github.com/${GH_REPO}/releases/tag/latest`;
 
 function formatUzTime(isoStr) {
